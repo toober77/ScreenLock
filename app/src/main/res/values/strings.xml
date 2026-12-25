@@ -11,4 +11,26 @@
     <string name="not_enabled_toast">請先開啟「一鍵鎖屏」的無障礙服務</string>
     <string name="widget_label">一鍵鎖屏</string>
     <string name="widget_description">點一下即關閉螢幕並上鎖</string>
+    <string name="settings_title">一鍵鎖屏 設定</string>
+    <string name="shortcut_settings">設定與檢查更新</string>
+    <string name="service_on">無障礙服務已開啟</string>
+    <string name="service_off">無障礙服務尚未開啟</string>
+    <string name="go_accessibility_settings">前往開啟無障礙服務</string>
+    <string name="settings_guide">使用方式：點桌面圖示、桌面小工具或快速設定磚塊即可關閉螢幕並上鎖。這些操作不會檢查更新，也不會顯示任何畫面。\n\n之後要回到這一頁：長按桌面上的「一鍵鎖屏」圖示，選「設定與檢查更新」；或到「設定 → 無障礙 → 一鍵鎖屏」，點設定（齒輪）圖示。</string>
+    <string name="current_version">目前版本：v%1$s</string>
+    <string name="check_update">檢查更新</string>
+    <string name="checking">正在檢查更新…</string>
+    <string name="already_latest">目前已是最新版本（v%1$s）。</string>
+    <string name="new_version">發現新版本 v%1$s</string>
+    <string name="no_apk_asset">發現新版本 %1$s，但這個版本沒有可下載的 APK，請到 GitHub Releases 頁面查看。</string>
+    <string name="check_failed">檢查更新失敗，請確認網路連線後再試。（%1$s）</string>
+    <string name="download_install">下載並安裝</string>
+    <string name="downloading">下載中… %1$d%%</string>
+    <string name="download_done">下載完成，正在開啟安裝畫面…</string>
+    <string name="download_failed">下載失敗，請確認網路連線後再試。（%1$s）</string>
+    <string name="unknown_sources_needed">安裝更新前，需要允許「一鍵鎖屏」安裝未知應用程式。請在設定中開啟「允許來自這個來源」，返回後會繼續安裝；也可以再按一次「下載並安裝」。</string>
+    <string name="unknown_sources_open_failed">無法開啟「安裝未知應用程式」設定，請到系統設定 → 應用程式 → 一鍵鎖屏 → 安裝未知應用程式，手動允許。</string>
+    <string name="install_open_failed">無法開啟系統安裝畫面，請稍後再試。</string>
+    <string name="later_lock">稍後（直接鎖屏）</string>
+    <string name="new_version_detail">發現新版本 v%1$s（目前版本：v%2$s）</string>
 </resources>
