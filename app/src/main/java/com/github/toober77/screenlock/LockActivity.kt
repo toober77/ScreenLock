@@ -15,23 +15,12 @@ class LockActivity : Activity() {
             intent?.hasCategory(Intent.CATEGORY_LAUNCHER) == true &&
             intent?.getBooleanExtra(EXTRA_SKIP_UPDATE_PROMPT, false) != true
 
-        if (fromLauncherIcon && SettingsActivity.isServiceEnabled(this)) {
-            // 只讀本機快取（SharedPreferences），不連網，沒有延遲。
-            if (UpdateManager.pendingPrompt(this) != null) {
-                startActivity(Intent(this, SettingsActivity::class.java)
-                    .putExtra(SettingsActivity.EXTRA_UPDATE_PROMPT, true))
-                finish()
-                overridePendingTransition(0, 0)
-                return
-            }
-            if (LockAccessibilityService.lock()) {
-                // 已鎖屏。距上次檢查超過 24 小時才在背景靜默查一次，結果留給下次點圖示時使用。
-                UpdateManager.checkInBackgroundIfDue(applicationContext)
-                finish()
-                overridePendingTransition(0, 0)
-                return
-            }
-            // 服務在系統設定中是開啟的，但目前無法執行鎖屏：往下顯示說明對話框。
+        // 更新相關判斷交給各發行版本的 UpdateFeature（github 版：有新版才開更新提示；play 版：永遠不處理）。
+        if (fromLauncherIcon && SettingsActivity.isServiceEnabled(this) &&
+            UpdateFeature.handleLauncherOpen(this)) {
+            finish()
+            overridePendingTransition(0, 0)
+            return
         }
 
         if (LockAccessibilityService.lock()) {

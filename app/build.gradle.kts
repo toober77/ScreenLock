@@ -28,6 +28,13 @@ android {
             }
         }
     }
+    flavorDimensions += "distribution"
+    productFlavors {
+        // GitHub Releases 發行版：含檢查更新
+        create("github") { dimension = "distribution" }
+        // Google Play 版：不含自我更新
+        create("play") { dimension = "distribution" }
+    }
     buildTypes {
         release {
             isMinifyEnabled = true

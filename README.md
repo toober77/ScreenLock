@@ -49,9 +49,17 @@
 - `INTERNET`：檢查 GitHub Releases 是否有新版本，以及下載新版 APK。
 - `REQUEST_INSTALL_PACKAGES`：讓 app 能喚起系統安裝畫面來安裝下載好的更新。
 
+## 發行版本
+
+本專案用 Gradle productFlavors 分成兩個發行版本，套件名都是 `com.github.toober77.screenlock`：
+
+- `github`：GitHub Releases 發行版，包含檢查更新、下載並安裝新版 APK，以及 `INTERNET`、`REQUEST_INSTALL_PACKAGES` 權限。上面「檢查更新」一節，以及權限說明中的網路與安裝權限，只適用於這個版本。
+- `play`：Google Play 版，不含任何自我更新程式與更新畫面，也沒有 `INTERNET`、`REQUEST_INSTALL_PACKAGES` 權限；長按圖示的捷徑顯示為「設定」。
+
 ## 自行編譯
 
 ```
-./gradlew assembleRelease
+./gradlew assembleGithubRelease   # GitHub 發行版 APK（含檢查更新）
+./gradlew bundlePlayRelease       # Google Play 版 AAB（不含自我更新與安裝權限）
 ```
 簽章設定從 repo 外的 properties 檔讀取（預設 `/workspace/keys/screenlock-signing.properties`，可用環境變數 `SCREENLOCK_SIGNING_PROPS` 指定，或用 `SCREENLOCK_STORE_FILE` / `SCREENLOCK_STORE_PASSWORD` / `SCREENLOCK_KEY_ALIAS` / `SCREENLOCK_KEY_PASSWORD`）。

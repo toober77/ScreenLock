@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_settings">設定</string>
+    <string name="settings_guide">使用方式：點桌面圖示、桌面小工具或快速設定磚塊即可關閉螢幕並上鎖，不會顯示任何畫面。\n\n之後要回到這一頁：長按桌面上的「一鍵鎖屏」圖示，選「設定」；或到「設定 → 無障礙 → 一鍵鎖屏」，點設定（齒輪）圖示。</string>
+</resources>
